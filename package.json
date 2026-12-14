@@ -1,0 +1,41 @@
+{
+  "name": "outreachai",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=26.14.0 <27",
+    "pnpm": ">=9.15.0 <10"
+  },
+  "scripts": {
+    "setup:local": "node scripts/setup-local.mjs",
+    "check:setup": "node scripts/check-setup.mjs",
+    "dev": "pnpm --filter @outreach/web dev",
+    "worker:dev": "pnpm --filter @outreach/worker dev",
+    "worker:once": "pnpm --filter @outreach/worker once",
+    "build": "pnpm --filter @outreach/web build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "eslint . --max-warnings=0",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:database": "node --env-file-if-exists=.env scripts/test-database.mjs",
+    "db:migrate": "node --env-file-if-exists=.env scripts/migrate.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:bootstrap": "node --env-file-if-exists=.env scripts/bootstrap.mjs"
+  },
+  "dependencies": {
+    "@outreach/config": "workspace:*"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@playwright/test": "^1.56.0",
+    "@types/node": "^26.0.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.1",
+    "postgres": "^3.4.7",
+    "prettier": "^3.6.0",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

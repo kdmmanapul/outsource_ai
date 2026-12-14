@@ -1,0 +1,4 @@
+packages:
+  - web_app
+  - packages/*
+  - servers/*

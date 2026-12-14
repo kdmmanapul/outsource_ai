@@ -1,0 +1,55 @@
+.importBox {
+  margin: 20px 0;
+  padding: 15px;
+  border: 1px solid var(--accent-line);
+  border-radius: 7px;
+  background: var(--accent-surface);
+}
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  color: var(--accent-ink);
+  border-radius: 5px;
+  padding: 11px;
+  min-height: 44px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.importBox small {
+  display: block;
+  color: var(--secondary);
+  font-size: 10px;
+  line-height: 1.8;
+  margin-top: 10px;
+}
+.importBox p {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  color: var(--accent);
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 0 0 12px;
+}
+.importBox p svg {
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+.importBox .error {
+  color: var(--amber);
+  background: var(--amber-bg);
+  padding: 10px;
+  border: 1px solid var(--amber-line);
+  border-radius: 5px;
+  margin: 12px 0 0;
+  font-size: 11px;
+}
+.button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}

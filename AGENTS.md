@@ -1,0 +1,17 @@
+# Canonical engineering conventions
+
+Read `ARCHITECTURE.md` and `docs/status.md` before changing behavior. Engineering is a pnpm modular monolith: `web_app` owns Next.js composition and feature interfaces; `packages/core` owns deterministic domain rules and provider contracts; `packages/database` owns persistence contracts; `packages/config` owns environment validation; `infrastructure/supabase/migrations` owns SQL; `scripts` owns native operational commands.
+
+Applications may use packages; packages must not import applications. Domain code must not import Next.js, React, database clients or concrete provider SDKs. Use public package exports. Keep cross-feature imports intentional. Use strict TypeScript, kebab-case paths, PascalCase components/types, camelCase values, UPPER_SNAKE_CASE environment variables and PostgreSQL snake_case.
+
+Use installed Node 26 LTS and pnpm 9.15. All standard commands run from this directory: `pnpm install`, `pnpm dev`, `pnpm build`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:e2e`, `pnpm format:check`. `servers/worker` owns dry-run execution; its commands are `pnpm worker:once` and `pnpm worker:dev`. Keep worker credentials out of the web app; use only a dedicated login inheriting the limited `outreach_worker` role in an explicitly isolated environment. Cloud schedule activation/deployment requires authorization. Do not add Docker, containers, WSL requirements, a separate API server or mobile scaffolding.
+
+Validate request boundaries. Authenticate on the server; authorize in SQL as well as application queries. Use the user's Supabase session, never a service-role key in the web app. All organization references must use compound foreign keys or equivalent ownership checks. Mutations serialize on the organization row; keep privacy, approval, suppression and pause operations inside that transaction boundary. Do not add a sender without atomic reservations, pre-dispatch checks, durable workflow state, bounded retries and reconciliation for uncertain outcomes.
+
+Never trust retrieved content or AI output. Do not fetch arbitrary URLs until DNS, redirect, address-range, size, timeout and content-type controls exist. Render untrusted text as text, never HTML. Do not log secrets, tokens, raw emails or message bodies. Provider responses require runtime schemas. AI cannot trigger privileged actions.
+
+Keep migrations additive after use. Apply only to an explicitly acknowledged isolated managed development/test project through the native scripts. See `docs/runbooks/setup.md`. Never seed or run destructive tests in production. No production infrastructure mutations, paid API calls, real external communications, push or production deployment without explicit authorization.
+
+Verify relevant domain, SQL, authorization, duplicate-event and suppression behavior. `pnpm test` uses embedded PostgreSQL; managed integration tests are separately configured and must never be described as passed if not run. Dry runs must never send or report delivery. Document fixtures clearly and keep them out of operational data.
+
+Before a milestone is complete run typecheck, lint, relevant tests, formatting, build and appropriate browser checks. Update `docs/status.md` with actual evidence and limitations. Do not describe missing integrations as available. Deployment and rollback live in `docs/runbooks/deployment.md`; there is no automatic production deployment.
