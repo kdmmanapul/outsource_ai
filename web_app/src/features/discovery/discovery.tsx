@@ -12,12 +12,7 @@ import {
   opportunityAge,
   type Freshness,
 } from "@outreach/core";
-import {
-  sourceNames,
-  researchDirectories,
-  redditCommunities,
-  forumOrigins,
-} from "./catalog";
+import { sourceNames, researchDirectories, redditCommunities } from "./catalog";
 import { ResearchImportButton } from "../dashboard/research-import";
 import s from "./discovery.module.css";
 
@@ -70,19 +65,33 @@ export function Discovery() {
           {busy ? "Checking sources…" : "Find opportunities"}
         </button>
         <p>
-          Find Kodastra projects and roles across AI automation, web, mobile and
-          SaaS. Checks {Object.keys(redditCommunities).length} Reddit
-          communities, {Object.keys(forumOrigins).length} specialist forums, Ask
-          HN, Hacker News hiring, LinkedIn public remote jobs, Freelancer
-          projects, PeoplePerHour technology projects and Remotive. All
-          opportunity types are included by default; narrow them with the
-          work-type filter. Results are cached for five minutes and cover the
-          latest available batches.
+          Filter by work type, service, source and posting age. Open the
+          original listing to check requirements and availability.
         </p>
       </header>
       {error && <p role="alert">{error}</p>}
       {result && (
-        <section aria-label="Source health">
+        <details aria-label="Source health">
+          <summary>
+            Source status ·{" "}
+            {result.sources.filter((item) => item.status === "ok").length}{" "}
+            loaded ·{" "}
+            {
+              result.sources.filter((item) => item.status === "rate_limited")
+                .length
+            }{" "}
+            rate limited ·{" "}
+            {
+              result.sources.filter((item) => item.status === "unavailable")
+                .length
+            }{" "}
+            unavailable ·{" "}
+            {
+              result.sources.filter((item) => item.status === "setup_required")
+                .length
+            }{" "}
+            need setup
+          </summary>
           <p>
             Last checked: {result.fetchedAt}. Listing age uses the original
             posting date, never the import date.
@@ -102,7 +111,7 @@ export function Discovery() {
               </li>
             ))}
           </ul>
-        </section>
+        </details>
       )}
       <div className={s.filters}>
         <label>

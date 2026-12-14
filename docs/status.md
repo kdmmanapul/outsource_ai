@@ -2,6 +2,12 @@
 
 Updated 2026-12-15. Manual acquisition, durable dry-run sequences and local setup preflight are implemented; this is **not the full initial release** described in the product specification.
 
+## Preview readiness and latest dry run — December 15
+
+- Collapsed detailed source diagnostics and fixed inherited header styling/contrast. Shortened introductory copy so filters and live results are easier to reach on phones. Desktop/mobile screenshots were captured from the actual loaded results, not fixture data.
+- Read-only live collection returned 326 raw rows, 310 unique URLs and 126 fresh matches (100 projects, 25 contracts and 1 unspecified work type). No records were imported and no messages/applications sent. Nine source readers loaded; 15 Reddit readers were unavailable, three LinkedIn readers rate-limited, and Upwork required setup. Listings are not qualified buyers or verified agency-eligible roles.
+- No HTTP preview port is configured yet; an owner-only phone-accessible link requires adding port 3000 in environment settings. Shared-browser control failed, so visual verification used the project’s headless Chromium tooling. Typecheck, lint, formatting, production build, 107 unit/SQL tests and all four discovery browser checks pass for the preview changes.
+
 ## Jobs, contracts and marketplace readers — December 15
 
 - Added public LinkedIn job-card readers for software, AI automation and mobile remote searches; Freelancer public development/automation project readers; a PeoplePerHour public technology-project reader, and a separate Hacker News hiring feed. Remotive uses its explicit job-type metadata. All opportunity types are included by default; work type filters distinguish employment, contract/freelance, client projects and unspecified type. Agency eligibility is not inferred.
