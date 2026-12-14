@@ -2,6 +2,43 @@
 
 Updated 2026-12-15. Manual acquisition, durable dry-run sequences and local setup preflight are implemented; this is **not the full initial release** described in the product specification.
 
+## Jobs, contracts and marketplace readers — December 15
+
+- Added public LinkedIn job-card readers for software, AI automation and mobile remote searches; Freelancer public development/automation project readers; a PeoplePerHour public technology-project reader, and a separate Hacker News hiring feed. Remotive uses its explicit job-type metadata. All opportunity types are included by default; work type filters distinguish employment, contract/freelance, client projects and unspecified type. Agency eligibility is not inferred.
+- LinkedIn initially returned 10 parseable public job cards, with date-only posting precision preserved. Subsequent live requests returned HTTP 429. Requests to the same host now run serially; Retry-After is honored with a 15-minute fallback and in-process host backoff. Source status distinguishes rate limiting, unavailable access and setup requirements. No challenge/login bypass or identity spoofing is used.
+- Live endpoint batch: 309 raw rows, 293 unique URLs, 125 fresh rows. Unique work types: 8 employment, 42 contract, 145 project and 98 unspecified; fresh types: 23 contract, 101 project and 1 unspecified. These are listing matches, not qualified/distinct buyers. Freelancer readers loaded 93 and 99 rows; hiring feed loaded 100. LinkedIn was unavailable/rate-limited during that batch; Reddit remained unavailable.
+- Upwork public feed and documentation requests returned 403. The official OAuth2 SDK identifies authenticated GraphQL as its supported route. User does not have confirmed marketplace API approval. Upwork is explicitly marked API setup required, with no connected reader; it is not counted as loaded. See [marketplace setup](runbooks/marketplace-readers.md).
+- PeoplePerHour’s observed public page yielded 17 relevant project/hourly listings. Embedded state is parsed as JSON without executing page scripts; timezone-free posting times remain date-only. Guru remains a manual research link. Added HTML/JSON parsing, unsafe URL rejection, source/date fidelity, work-type/deduplication and host-backoff regressions. Final validation passes: typecheck, lint, formatting, production build, 107 unit/SQL tests and four discovery browser checks. The broader 20-test browser suite also passed before the final PeoplePerHour reader addition.
+
+## Buyer-request precision — December 15
+
+- Tightened client matching to requests for developers, agencies, contractors, specialists or implementation help, with a bounded role phrase or scoped/paid delivery evidence. A generic “looking for” or mention of hiring no longer suffices. Filtered detectable job-seeking, learning-roadmap, free-template, self-promotion and product-recommendation discussions; agencies explicitly hiring subcontractors remain eligible.
+- Reclassified the previously captured live batch, without fetching new listings: 18 raw client signals reduced to 5 request matches. Two retained fresh posts appear to represent one prospect; the previously reviewed n8n topic was closed. This is a regression comparison, not five newly verified or distinct clients.
+- LinkedIn, Facebook and broad freelance marketplaces still have manual research links, not automated readers. Remotive remains an employment feed. Specialist forums supplement broader buyer discovery; they do not establish broad agency-client coverage.
+- Added regression coverage for false positives observed in the dry run and for legitimate web/mobile/SaaS/automation and agency-subcontracting requests. Typecheck, lint, production build, formatting, 95 unit/SQL tests and all three discovery browser checks pass. The stale development server required a restart before browser validation; initial stalled runs did not validate application behavior.
+
+## Live discovery dry run — December 15
+
+- After the network settings update, the read-only endpoint loaded n8n, Make, Bubble, Ask HN and Remotive. All 15 Reddit community readers remained unavailable; a separate native request returned upstream HTTP 403. No leads were saved and no messages were sent.
+- The current batch returned 30 raw candidates: 18 client signals and 12 employment listings. Client ages: 7 fresh, 1 at 3–7 days, 5 at 8–30 days, and 5 at 31+ days. These are unqualified keyword matches, not distinct verified buyers.
+- Manual screening identified one strong fresh agency-fit prospect: the open Make AI voice/automation brief. A matching n8n brief used the same public username and was closed; count these as one likely prospect. Numeric USD budget and buyer identity remain unverified. Other fresh matches included advice, job-seeker and promotional posts.
+- Remaining quality gaps: overly broad intent matching, cross-platform duplicate detection and original-topic closure checks. The latter two were performed manually for the strongest fresh matches only. LinkedIn/Facebook/marketplace links were not automatically scanned. A dry-run report was generated outside the repository for user review.
+
+## Kodastra client discovery expansion — December 15
+
+- Expanded to 20 fixed JSON source adapters: 15 Reddit communities, n8n/Make/Bubble forum searches, Ask HN and Remotive. Added business-owner/founder communities alongside hiring boards. Requests are bounded to three concurrent reads with pauses between batches; recent-batch coverage is not a crawl of every post or the whole web.
+- Client requests and potential buyer signals are now the default; employment remains separately selectable. Added AI automation, web, mobile and SaaS filters. Keyword heuristics exclude detected seller pitches, advice-only posts and explicit agency exclusions; buyer intent, budget, competition and availability remain unverified. Original date/freshness and duplicate-safe local imports are retained.
+- Added manual research candidates across LinkedIn, Facebook, freelance marketplaces, founder communities, automation specialists, product/company directories and agency partnership directories. A directory entry is not labeled a client. Saved the broader domain allowlist draft; it is not applied or published. Current-instance n8n and Algolia checks still receive proxy access denials. A direct request to the expanded local endpoint completed with 20 unavailable sources and zero opportunities under the current network policy. Live ingestion remains blocked/unverified.
+- Typecheck, lint and 78 unit/SQL tests pass. Production build and all 19 Chromium browser tests pass, including service/type filtering, preservation of source dates, import deduplication and mobile fit. Formatting also passes.
+
+## Opportunity discovery — December 15
+
+- Added development-only **Discover opportunities** with fixed Reddit r/forhire and r/DesignJobs JSON adapters (explicit hiring posts only), plus a separately labeled Remotive remote-employment feed. LinkedIn, Facebook groups, Upwork, Freelancer, Contra and Wellfound remain manual search links; no authenticated/private scraping or low-competition claim is made.
+- Source-date freshness filters: 0–2, 3–7, 8–30 and 31+ complete elapsed days, plus Unknown date and Any age. Fresh defaults to less than 72 hours. Original dates survive imports into the local desk, whose age filter persists in the URL. Legacy undated leads stay unknown. No background schedule, cloud synchronization or outreach was added.
+- Bounded fixed-URL HTTPS reads, public-address checks on direct connections, inherited proxy routing, JSON schemas, five-minute request coalescing/cache, source failure visibility and deduplication. See [discovery runbook](runbooks/discovery.md).
+- Current Cloud access to `www.reddit.com` and `remotive.com` is denied by the domain policy. Domain additions are saved in the environment draft; they have not been applied/published. The actual endpoint returns all three sources unavailable and no fabricated results. Live provider ingestion and API authorization remain unverified.
+- Validation: typecheck, lint, production build and 72 unit/SQL tests passed (including bounded-fetch safety checks). All 18 Chromium browser tests passed (including two new fixture-based discovery tests for freshness, duplicate-safe import, saved-lead filtering, mobile fit and source failures).
+
 ## Codebase audit — December 15
 
 - [Audit report](audits/2026-12-15-codebase.md): four locally reproduced issues remain open: whitespace bypass of the erased-email RPC guard, future payments counted as collected, receipt attribution after contract rewrites, and local activity/storage limits without supported recovery. `node scripts/audit-repro.mjs` demonstrates them with fictional records and ephemeral PostgreSQL; no remote database is accessed.
@@ -75,8 +112,8 @@ PGlite runs actual PostgreSQL SQL with an explicit test auth schema. It does not
 
 ## Planned — not implemented
 
-- Automated discovery/enrichment/email verification, provider adapters and full provider cost/permitted-use evaluation.
-- Automated research, safe public URL retrieval, AI extraction/personalization and schema-bound provider outputs.
+- Broader automated discovery/enrichment/email verification, authenticated provider adapters and full provider cost/permitted-use evaluation; the limited development-only feed adapters above require live access validation.
+- Automated research, arbitrary public URL retrieval and AI extraction/personalization. Current discovery uses fixed endpoints and runtime schemas only.
 - Persisted score snapshots/version history; current scores recompute from persisted evidence and campaign weights.
 - Live dispatch reservations, provider idempotency/reconciliation and uncertain-delivery recovery. Dry-run leases do not guarantee exactly-once external sending.
 - Actual sender dispatch, delivery tracking, signed webhooks, automated reply classification and operational inbox synchronization.

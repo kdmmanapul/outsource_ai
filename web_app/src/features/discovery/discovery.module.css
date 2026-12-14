@@ -1,0 +1,68 @@
+.discovery {
+  padding: clamp(16px, 4vw, 48px);
+  color: var(--primary);
+  line-height: 1.65;
+}
+.discovery h1 {
+  font-size: clamp(26px, 4vw, 40px);
+}
+.discovery p {
+  color: var(--secondary);
+}
+.discovery a {
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+.discovery button,
+.discovery input,
+.discovery select {
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--accent-line);
+  border-radius: 6px;
+  background: var(--accent-surface);
+  color: var(--primary);
+  font: inherit;
+  max-width: 100%;
+}
+.discovery button {
+  cursor: pointer;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.discovery button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.discovery :is(button, input, select, a):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 24px 0;
+}
+.filters label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 16px;
+}
+.cards article {
+  border: 1px solid var(--accent-line);
+  border-radius: 8px;
+  padding: 20px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.summary {
+  white-space: pre-wrap;
+  max-height: 240px;
+  overflow: auto;
+}

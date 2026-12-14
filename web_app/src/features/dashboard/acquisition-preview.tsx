@@ -173,7 +173,11 @@ export function AcquisitionPreview({
 }: {
   initialTheme?: "light" | "dark";
   pageName?:
-    "Overview" | "Client workspace" | "Automation" | "Accounts & settings";
+    | "Overview"
+    | "Client workspace"
+    | "Automation"
+    | "Accounts & settings"
+    | "Discover";
   workspaceTab?: string;
   initialAwaiting?: boolean;
   children?: ReactNode;
@@ -346,6 +350,14 @@ export function AcquisitionPreview({
               </Link>
             </>
           )}
+          <Link
+            href="/dashboard-preview/discover"
+            className={pageName === "Discover" ? s.navActive : undefined}
+            aria-current={pageName === "Discover" ? "page" : undefined}
+          >
+            <Search size={17} />
+            Discover opportunities
+          </Link>
           <Link
             href="/dashboard-preview/automation"
             className={pageName === "Automation" ? s.navActive : undefined}

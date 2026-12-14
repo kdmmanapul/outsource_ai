@@ -19,6 +19,8 @@ type ResearchedLead = {
   verification: string;
   publishedBudget: string;
   projectBudgetMinor?: number;
+  publishedAt?: string | null;
+  discovered?: boolean;
 };
 export function ResearchImportButton({ lead }: { lead: ResearchedLead }) {
   const [busy, setBusy] = useState(false);
@@ -59,11 +61,12 @@ export function ResearchImportButton({ lead }: { lead: ResearchedLead }) {
         {
           type: "add",
           input: {
-            name: lead.name,
-            business: lead.business,
+            name: lead.name.slice(0, 200),
+            business: lead.business.slice(0, 200),
             sourceUrl: lead.url,
             contactRoute: "",
-            request: `${lead.request}\n\nPublished budget: ${lead.publishedBudget}\n\nResearch note: ${lead.verification}\n\nCarried from the earlier conversation. Not rechecked at import.`,
+            publishedAt: lead.publishedAt ?? undefined,
+            request: `${lead.request.slice(0, 4000)}\n\nPublished budget: ${lead.publishedBudget}\n\nResearch note: ${lead.verification}\n\n${lead.discovered ? "Discovered from a public feed. Not verified at import." : "Carried from the earlier conversation. Not rechecked at import."}`,
             budgetMinor: lead.projectBudgetMinor ?? null,
             verified: false,
             deadline: "",

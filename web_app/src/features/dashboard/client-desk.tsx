@@ -30,6 +30,10 @@ import {
   X,
 } from "lucide-react";
 import {
+  freshnessFilters,
+  freshnessLabels,
+  opportunityAge,
+  type Freshness,
   applyDeskCommand,
   agreedProposal,
   depositFor,
@@ -160,6 +164,11 @@ export function ClientDesk() {
   const query = params.get("q") ?? "";
   const stage = params.get("stage") ?? "all";
   const archived = params.get("archived") === "1";
+  const freshness: Freshness = freshnessFilters.includes(
+    params.get("age") as Freshness,
+  )
+    ? (params.get("age") as Freshness)
+    : "all";
   const budgetFilter = params.get("budget") ?? "all";
   const [record, setRecord] = useState<RecordState | null>(null);
   const [loading, setLoading] = useState(true);
@@ -224,6 +233,8 @@ export function ClientDesk() {
   const matching = leads.filter(
     (lead) =>
       lead.archived === archived &&
+      (freshness === "all" ||
+        opportunityAge(lead.publishedAt, now) === freshness) &&
       (budgetFilter === "all" ||
         (lead.budgetMinor !== null &&
           (budgetFilter !== "2000" || lead.budgetMinor >= 200_000))) &&
@@ -367,6 +378,9 @@ export function ClientDesk() {
           name: text("name"),
           business: text("business"),
           sourceUrl: text("sourceUrl"),
+          publishedAt: text("publishedAt")
+            ? new Date(`${text("publishedAt")}Z`).toISOString()
+            : null,
           contactRoute: text("contactRoute"),
           request: text("request"),
           budgetMinor: text("budget").trim()
@@ -677,6 +691,25 @@ export function ClientDesk() {
             </button>
           )}
         </form>
+        <label>
+          <span>Freshness</span>
+          <select
+            aria-label="Filter saved leads by freshness"
+            value={freshness}
+            onChange={(event) =>
+              navigate({
+                age: event.target.value === "all" ? null : event.target.value,
+                lead: null,
+              })
+            }
+          >
+            {freshnessFilters.map((value) => (
+              <option key={value} value={value}>
+                {freshnessLabels[value]}
+              </option>
+            ))}
+          </select>
+        </label>
         <label>
           <span>Stage</span>
           <select
@@ -1313,6 +1346,19 @@ export function ClientDesk() {
                     defaultValue={editedLead?.sourceUrl}
                     placeholder="https://…"
                   />
+                </label>
+                <label>
+                  Original posted at · UTC (optional)
+                  <input
+                    name="publishedAt"
+                    type="datetime-local"
+                    step="1"
+                    defaultValue={editedLead?.publishedAt?.slice(0, 19)}
+                  />
+                  <small>
+                    Use the original request date. Leave blank if unknown;
+                    adding a lead does not make it fresh.
+                  </small>
                 </label>
                 <label>
                   Contact route
