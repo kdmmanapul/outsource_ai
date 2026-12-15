@@ -2,6 +2,12 @@
 
 Updated 2026-12-15. Manual acquisition, durable dry-run sequences and local setup preflight are implemented; this is **not the full initial release** described in the product specification.
 
+## Environment templates — December 15
+
+- Clarified that the application uses Supabase PostgreSQL and Supabase Auth, not Neon. Root `.env.example` is database administration only; the web and optional worker have their own templates.
+- Added provider/value-location guidance and left isolation acknowledgements blank until the operator confirms the target project. Removed misleading dummy worker credentials and unused root web values. No private environment files or real secrets were changed.
+- Kept email/AI/Upwork keys absent while their adapters remain unimplemented; public discovery needs no API key. Updated the setup runbook to copy the correct web template separately.
+
 ## Settings setup walkthrough — December 15
 
 - Added Settings → Setup & walkthrough at `/dashboard-preview/settings/guide`, matching the development-only client desk. Covers discovery/filtering, source and agency verification, duplicate-aware saving, proposal preparation, manual sending, follow-ups, receipts and backups.
