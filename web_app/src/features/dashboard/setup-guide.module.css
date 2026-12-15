@@ -1,0 +1,133 @@
+.guide {
+  max-width: 1000px;
+  color: var(--ink);
+  line-height: 1.85;
+}
+.guide h1 {
+  font:
+    clamp(30px, 4vw, 46px)/1.2 Georgia,
+    serif;
+  letter-spacing: -1px;
+  margin: 12px 0 18px;
+}
+.guide h2 {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.4;
+  margin: 0 0 14px;
+}
+.guide p,
+.guide li,
+.guide td,
+.guide th {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.guide p,
+.guide li,
+.guide td {
+  color: var(--secondary);
+}
+.guide li {
+  margin: 9px 0;
+}
+.guide strong {
+  color: var(--ink);
+}
+.guide a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.guide section {
+  scroll-margin-top: 24px;
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+}
+.eyebrow {
+  font-size: 11px !important;
+  letter-spacing: 1.5px;
+  color: var(--accent) !important;
+  margin-top: 26px;
+}
+.callout {
+  border: 1px solid var(--accent-line);
+  background: var(--accent-surface);
+  padding: 22px;
+  border-radius: 10px;
+  margin: 24px 0;
+}
+.callout h2 {
+  font-size: 19px;
+}
+.contents,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin: 22px 0;
+}
+.contents a,
+.actions a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.status {
+  border-left: 3px solid var(--accent);
+  padding: 8px 14px;
+  background: var(--accent-surface);
+}
+.guide details {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 16px;
+  margin: 16px 0;
+}
+.guide summary {
+  cursor: pointer;
+  color: var(--ink);
+  min-height: 28px;
+}
+.guide code {
+  font-size: 12px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.guide :is(a, summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.tableWrap {
+  overflow-x: auto;
+}
+.guide table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 570px;
+}
+.guide caption {
+  text-align: left;
+  font-size: 13px;
+  padding: 0 0 12px;
+  color: var(--secondary);
+}
+.guide td,
+.guide th {
+  text-align: left;
+  vertical-align: top;
+  padding: 14px;
+  border-bottom: 1px solid var(--line);
+}
+@media (max-width: 600px) {
+  .guide section {
+    padding: 24px 0;
+  }
+  .callout {
+    padding: 16px;
+  }
+  .guide ol,
+  .guide ul {
+    padding-left: 22px;
+  }
+}

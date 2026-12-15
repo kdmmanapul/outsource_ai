@@ -28,9 +28,9 @@ test("local rehearsal keeps dispatch disabled and saves only preview preferences
     page.getByText("Day 8 · simulated", { exact: true }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Save local plan" }).click();
-  await expect(page.getByRole("status")).toContainText(
-    "does not schedule jobs",
-  );
+  await expect(
+    page.getByRole("status").filter({ hasText: "Plan saved in this browser." }),
+  ).toContainText("does not schedule jobs");
   await page.reload();
   await expect(
     page.getByRole("spinbutton", { name: "First follow-up gap" }),

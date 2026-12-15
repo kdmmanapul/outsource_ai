@@ -44,6 +44,17 @@ export function AccountsPreview({
           </p>
         </div>
       </div>
+      <section className={s.card} aria-label="Getting started">
+        <h2>Setup & walkthrough</h2>
+        <p>
+          Follow the daily workflow, prepare your business email, understand API
+          access, and check what still needs implementation.
+        </p>
+        <Link className={s.linkButton} href="/dashboard-preview/settings/guide">
+          Open setup walkthrough
+          <ArrowRight size={14} />
+        </Link>
+      </section>
       <ProposalDefaultsPanel />
       <div className={s.accountGrid}>
         <section className={s.card}>

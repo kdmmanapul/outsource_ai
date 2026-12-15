@@ -2,6 +2,13 @@
 
 Updated 2026-12-15. Manual acquisition, durable dry-run sequences and local setup preflight are implemented; this is **not the full initial release** described in the product specification.
 
+## Settings setup walkthrough — December 15
+
+- Added Settings → Setup & walkthrough at `/dashboard-preview/settings/guide`, matching the development-only client desk. Covers discovery/filtering, source and agency verification, duplicate-aware saving, proposal preparation, manual sending, follow-ups, receipts and backups.
+- Includes business-mailbox setup and provider-owned SPF/DKIM/DMARC instructions, manual send/reply verification, current source/API requirements, optional developer configuration reference, hosted-workspace verification, phone previews and troubleshooting.
+- Explicitly distinguishes browser-local leads from the separate authenticated Supabase workspace; configuring Supabase does not sync or migrate local records. Email/AI/Upwork integration gaps remain explicit. The page has no credential inputs, key storage, account connection, paid calls or live sending.
+- Typecheck, lint, formatting, production build, 107 unit/SQL tests and five Settings/guide browser checks pass, including phone layout, navigation, integration boundaries and no secret-entry fields or POST submissions. Scoped an existing automation assertion to its application status message so Next.js compilation indicators cannot cause a false failure.
+
 ## Preview readiness and latest dry run — December 15
 
 - Collapsed detailed source diagnostics and fixed inherited header styling/contrast. Shortened introductory copy so filters and live results are easier to reach on phones. Desktop/mobile screenshots were captured from the actual loaded results, not fixture data.
