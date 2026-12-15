@@ -2,6 +2,12 @@
 
 Updated 2026-12-15. Manual acquisition, durable dry-run sequences and local setup preflight are implemented; this is **not the full initial release** described in the product specification.
 
+## Render Blueprint — December 15
+
+- Added a native Node Render web-service Blueprint at repository root, with pinned Node/pnpm, frozen workspace installation, explicit build-time development dependencies, Render PORT binding, external Supabase requirements and manual deployments. No database, worker, schedule or migration is provisioned.
+- Documented that discovery, the local desk, Settings guide and other preview routes remain development-only and render not-found in a production Render server (streamed pages may return HTTP 200; the discovery API returns HTTP 404). Authenticated production exposure of those features remains separate work; the Blueprint does not bypass guards.
+- Render provisioning/deployment and hosted Supabase verification have not been performed. YAML parsing, formatting, the exact Blueprint install/build command under production settings, and its start command on PORT=10000 passed locally. Root setup responded with HTTP 200; preview pages carried the not-found digest/noindex with no discovery/guide content; the discovery API returned 404. Render-side schema validation was unavailable from the current Cloud network and must still run at Blueprint import.
+
 ## Environment templates — December 15
 
 - Clarified that the application uses Supabase PostgreSQL and Supabase Auth, not Neon. Root `.env.example` is database administration only; the web and optional worker have their own templates.

@@ -10,3 +10,4 @@ test-results/
 .vercel/
 *.log
 .trigger/
+.render-tools/

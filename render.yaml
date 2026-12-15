@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=https://render.com/schema/render.yaml.json
+# Import as a Render Blueprint from the repository root (pnpm workspace).
+# Supabase remains external; no Render database or worker is provisioned.
+services:
+  - type: web
+    name: kodastra-outreachai
+    runtime: node
+    plan: free
+    branch: main
+    autoDeploy: false
+    buildCommand: >-
+      npm install --prefix .render-tools --no-package-lock --no-audit --no-fund pnpm@9.15.0
+      && .render-tools/node_modules/.bin/pnpm install --frozen-lockfile --prod=false --store-dir .render-tools/store
+      && .render-tools/node_modules/.bin/pnpm build
+    startCommand: >-
+      .render-tools/node_modules/.bin/pnpm --filter @outreach/web start --hostname 0.0.0.0 --port "$PORT"
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: 26.14.0
+      - key: NODE_ENV
+        value: production
+      - key: APP_ENV
+        value: production
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_PUBLISHABLE_KEY
+        sync: false

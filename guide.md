@@ -503,9 +503,9 @@ Read `AGENTS.md`, inspect the existing state, and make scoped changes inside the
 
 ## 9. Deployment and environment separation
 
-The intended web host is Vercel; background execution can use Trigger.dev Cloud. Managed deployment has not been performed and the full release is not production-ready.
+The selected web deployment target is Render, using the root `render.yaml` and [Render runbook](docs/runbooks/render.md); background execution can use Trigger.dev Cloud. Managed deployment has not been performed and the full release is not production-ready.
 
-For an authorized development preview, use the engineering repository, set the Vercel project root to `web_app`, allow required workspace dependencies outside that root, install from the workspace lockfile, and configure the matching development Supabase URL/key. Worker credentials do not belong in the web deployment. Verify actual install/build settings against the workspace layout before deploying.
+For Render, keep the service root at the repository root so pnpm can install all workspace dependencies from the frozen lockfile. Supply only the Supabase URL and publishable key to the web service. Its production server does not expose the development-only discovery, local lead desk or Settings walkthrough routes. Making those available requires authenticated production integration first. Vercel remains an alternative described in the deployment runbook. Worker credentials do not belong in the web deployment. Verify actual install/build settings against the workspace layout before deploying.
 
 A local production-mode web check is available without deployment:
 
