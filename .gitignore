@@ -11,3 +11,4 @@ test-results/
 *.log
 .trigger/
 .render-tools/
+.private/

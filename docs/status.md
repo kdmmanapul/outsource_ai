@@ -1,6 +1,14 @@
 # Implementation status
 
-Updated 2026-12-15. Manual acquisition, durable dry-run sequences and local setup preflight are implemented; this is **not the full initial release** described in the product specification.
+## Zero-budget acquisition pack — December 18
+
+- Added a standalone Google Sheets/personal Gmail draft-only workflow and setup runbook, reusing existing discovery concepts without expanding the application. Includes operator approval, email/agency duplicate checks, reserved draft operations with uncertain-outcome reconciliation, manual-send tracking and reply/decline suppression of follow-up reminders. No send operation, trigger or paid provider is configured.
+- Saved reusable nonfinancial business context in `docs/client-acquisition-context.md`. Actual contacts, review drafts, tracker, research snapshots and private financial context are under ignored `.private/acquisition/`; they are deliberately absent from Git and must be backed up privately.
+- Read-only research retrieved 20 Australian small-agency directory profiles with published telephone contacts and prepared evidence-based review texts. First-party agency sites are blocked by the current Cloud domain policy: none of these 20 is verified as currently hiring or email-ready. One separate international requester-published contracting brief has a published contact; independent agency identity and suitability remain unverified. No emails were guessed and all approvals remain FALSE.
+- Ten local Gmail/Sheets fixture tests cover draft-only behavior, duplicate suppression, reservation/reconciliation, quota gates, manual sends, replies, suppression and unsafe message inputs. These are not live Gmail integration tests. No account was connected and no real message or Gmail draft was created. Current official Google quotas could not be verified through the active policy; the connector remains gated pending that review and account authorization.
+- Typecheck, lint, all 117 unit/SQL tests, formatting and production build pass. CSV shape, approval defaults, private financial exclusions and ZIP integrity were checked. A visual check of the optional local HTML pack was blocked by Chromium's administrator policy for file URLs; no successful visual check is claimed.
+
+Updated 2026-12-18. Manual acquisition, durable dry-run sequences and local setup preflight are implemented; this is **not the full initial release** described in the product specification.
 
 ## Render Blueprint — December 15
 
